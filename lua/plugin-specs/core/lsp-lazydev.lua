@@ -10,6 +10,9 @@ return {
         -- Load luvit types when the `vim.uv` word is found
         { path = 'luvit-meta/library', words = { 'vim%.uv' } },
       },
+      enabled = function(root_dir)
+        return not vim.uv.fs_stat(root_dir .. '/.luarc.json')
+      end,
     },
   },
   { 'Bilal2453/luvit-meta', lazy = true },
@@ -106,6 +109,9 @@ return {
           -- capabilities = {},
           settings = {
             Lua = {
+              runtime = {
+                version = 'Lua 5.4',
+              },
               completion = {
                 callSnippet = 'Replace',
               },

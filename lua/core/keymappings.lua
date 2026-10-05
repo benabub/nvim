@@ -538,7 +538,22 @@ vim.keymap.set('n', '<leader>r', function()
   end
 
   -- get clean output
-  local output = vim.fn.systemlist(cmd)
+
+  -- local output = vim.fn.systemlist(cmd)
+  -- if #output == 0 then
+  --   output = { '[No output]' }
+  -- end
+
+  local raw = vim.fn.systemlist(cmd .. ' 2>&1')
+
+  -- Flatten: split any element containing newlines
+  local output = {}
+  for _, line in ipairs(raw) do
+    for sub in line:gmatch '[^\n]+' do
+      table.insert(output, sub)
+    end
+  end
+
   if #output == 0 then
     output = { '[No output]' }
   end
@@ -554,7 +569,7 @@ vim.keymap.set('n', '<leader>r', function()
     relative = 'editor',
     width = width,
     height = height,
-    row = math.floor((vim.o.lines - height) / 2),
+    row = math.floor((vim.o.lines - height) / 6),
     col = math.floor((vim.o.columns - width) / 2),
     style = 'minimal',
     border = 'rounded',
