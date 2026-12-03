@@ -631,6 +631,67 @@ vim.keymap.set({ 'n', 'v' }, 'mm', '<cmd>Marko<cr>', { noremap = true, silent = 
 -- AI / Ollama / Copilot
 -----------------------------------
 
+local function open_ollama_picker()
+  local profiles_dir = '/data/ai_models/profiles'
+  local items = {}
+  local seen = {}
+
+  local files = vim.fn.glob(profiles_dir .. '/*.modelfile', false, true)
+  for _, path in ipairs(files) do
+    local name = vim.fn.fnamemodify(path, ':t:r')
+    seen[name] = true
+    seen[name .. ':latest'] = true
+    table.insert(items, {
+      name = name .. ':latest',
+      raw_name = name,
+      path = path,
+      label = '* ' .. name .. ' (profile)',
+    })
+  end
+
+  local raw = vim.fn.systemlist "ollama list 2>/dev/null | awk 'NR>1 {print $1}'"
+  for _, model in ipairs(raw) do
+    if model ~= '' and not seen[model] then
+      table.insert(items, {
+        name = model,
+        raw_name = model,
+        path = nil,
+        label = '  ' .. model,
+      })
+    end
+  end
+
+  if #items == 0 then
+    vim.notify('No Ollama profiles or models found', vim.log.levels.WARN)
+    return
+  end
+
+  vim.ui.select(items, {
+    prompt = 'Select AI Model:',
+    format_item = function(item)
+      return item.label
+    end,
+  }, function(choice)
+    if not choice then
+      return
+    end
+
+    if choice.path then
+      vim.fn.system { 'ollama', 'create', choice.raw_name, '-f', choice.path }
+    end
+
+    require('codecompanion').chat {
+      params = {
+        adapter = 'ollama',
+        model = choice.name,
+      },
+    }
+  end)
+end
+
+vim.keymap.set('n', '<leader>cc', open_ollama_picker, { noremap = true, silent = true, desc = 'Ollama Chat Picker' })
+vim.keymap.set('v', '<leader>cc', ':CodeCompanionChat Add<CR>', { noremap = true, silent = true, desc = 'Add selection to chat' })
+
 -- vim.g.copilot_no_tab_map = true
 -- vim.g.copilot_assume_mapped = true
 -- vim.keymap.set('i', '<M-CR>', function()
