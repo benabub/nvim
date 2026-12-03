@@ -11,7 +11,7 @@ return {
         { path = 'luvit-meta/library', words = { 'vim%.uv' } },
       },
       enabled = function(root_dir)
-        return not vim.uv.fs_stat(root_dir .. '/.luarc.json')
+        return root_dir:match '/%.config/nvim' ~= nil
       end,
     },
   },
