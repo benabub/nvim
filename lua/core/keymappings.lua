@@ -628,18 +628,19 @@ vim.keymap.set({ 'n', 'v' }, 'mm', '<cmd>Marko<cr>', { noremap = true, silent = 
 -- end, { noremap = true, silent = true, desc = 'Clear All Bookmark in File' })
 
 -----------------------------------
--- Copilot
+-- AI / Ollama / Copilot
 -----------------------------------
-vim.g.copilot_no_tab_map = true
-vim.g.copilot_assume_mapped = true
-vim.keymap.set('i', '<M-CR>', function()
-  vim.fn.feedkeys(vim.fn['copilot#Accept'](), 'n')
-end, { expr = true, silent = true })
-vim.keymap.set('i', '<M-]>', '<Plug>(copilot-next)', { noremap = true, silent = true })
-vim.keymap.set('i', '<M-[>', '<Plug>(copilot-previous)', { noremap = true, silent = true })
-vim.keymap.set('n', '<leader>cc', ':CopilotChat<CR>', { noremap = true, silent = true, desc = 'CopilotChat' })
-vim.keymap.set('n', '<leader>cd', ':Copilot disable<CR>', { noremap = true, silent = true, desc = 'Copilot disable' })
-vim.keymap.set('n', '<leader>ce', ':Copilot enable<CR>', { noremap = true, silent = true, desc = 'Copilot enable' })
+
+-- vim.g.copilot_no_tab_map = true
+-- vim.g.copilot_assume_mapped = true
+-- vim.keymap.set('i', '<M-CR>', function()
+--   vim.fn.feedkeys(vim.fn['copilot#Accept'](), 'n')
+-- end, { expr = true, silent = true })
+-- vim.keymap.set('i', '<M-]>', '<Plug>(copilot-next)', { noremap = true, silent = true })
+-- vim.keymap.set('i', '<M-[>', '<Plug>(copilot-previous)', { noremap = true, silent = true })
+-- vim.keymap.set('n', '<leader>cc', ':CopilotChat<CR>', { noremap = true, silent = true, desc = 'CopilotChat' })
+-- vim.keymap.set('n', '<leader>cd', ':Copilot disable<CR>', { noremap = true, silent = true, desc = 'Copilot disable' })
+-- vim.keymap.set('n', '<leader>ce', ':Copilot enable<CR>', { noremap = true, silent = true, desc = 'Copilot enable' })
 
 -----------------------------------
 -- Clear highlights on search when pressing <Esc> in normal mode
