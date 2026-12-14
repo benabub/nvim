@@ -7,10 +7,5 @@ return {
   init = function()
     vim.g.barbar_auto_setup = false
   end,
-  opts = {
-    -- ваши настройки barbar
-    -- animation = true,
-    -- insert_at_start = true,
-  },
-  version = '^1.0.0',
+  opts = {},
 }
